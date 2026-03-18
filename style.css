@@ -1,0 +1,97 @@
+/* Base Setup */
+body, html {
+  margin: 0;
+  padding: 0;
+  background-color: #050505;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden; /* Stops scrolling until the portal is clicked */
+}
+
+/* --- The Doom Entrance --- */
+#entrance {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background: radial-gradient(circle at center, #1a0033 0%, #000000 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100; /* Keeps it on top */
+}
+
+.portal {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 40px #6a0dad, inset 0 0 60px #00ffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  animation: pulse 2s infinite alternate;
+  transition: transform 0.3s;
+}
+
+.portal:hover {
+  transform: scale(1.05);
+}
+
+.portal span {
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px #00ffff;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 30px #6a0dad, inset 0 0 40px #00ffff; }
+  100% { box-shadow: 0 0 70px #9400d3, inset 0 0 90px #00ffff; }
+}
+
+/* --- The 3D Tunnel --- */
+#tunnel-container {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  perspective: 1000px; /* This creates the 3D depth */
+  visibility: hidden; /* Hidden until entrance is clicked */
+  opacity: 0;
+}
+
+.tunnel {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+/* Glassmorphism Story Cards */
+.card {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 400px;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px); /* Frosted glass effect */
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.card h2 {
+  color: #00ffff;
+  margin-top: 0;
+}
+
+/* Positioning the cards deep into the screen on the Z-axis */
+.card-1 { transform: translate(-50%, -50%) translateZ(-1000px); }
+.card-2 { transform: translate(-50%, -50%) translateZ(-3500px); }
+.card-3 { transform: translate(-50%, -50%) translateZ(-6000px); }
+.card-4 { transform: translate(-50%, -50%) translateZ(-8500px); }
+
+/* The invisible track that allows us to scroll */
+.scroll-space {
+  height: 500vh; /* Makes the page scrollable */
+  display: none; /* Hidden until entrance is clicked */
+}
